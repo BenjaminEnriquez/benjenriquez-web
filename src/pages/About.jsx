@@ -34,7 +34,7 @@ const About = () => {
           
           <div className="space-y-6">
             <h2 className="text-4xl font-bold text-gray-900">
-              Hi, I'm <span className="text-blue-600">Benjamin Enriquez Jr.</span>
+              Hi, I'm <span className="text-blue-600">Benj!</span>
             </h2>
             <p className="text-gray-700 leading-relaxed text-lg">
               I'm a dedicated developer with a passion for creating exceptional web experiences. 
@@ -96,7 +96,7 @@ const About = () => {
                 title: "Collaboration",
                 description: "Great products are built by great teams. I value open communication, feedback, and working together to achieve common goals."
               }
-            ].map((approach, index) => (
+            ].map((approach) => (
               <div 
                 key={approach.title}
                 className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200"

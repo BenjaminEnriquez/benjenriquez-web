@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
 import shophubImage from '../assets/shophub-ecommerce.png';
-import virtucoreImage from '../assets/virtucore-website.png';
+import weatherImage from '../assets/weather.png';
+import portfolioImage from '../assets/benj.png';
+import casaverdeImage from '../assets/casaverde.png';
+import starlandImage from '../assets/starland.png';
 
 const Portfolio = () => {
 
@@ -17,53 +19,39 @@ const Portfolio = () => {
     },
     {
       id: 2,
-      title: "Task Management App",
-      description: "A collaborative task management application with real-time updates",
-      technologies: ["React", "Socket.io", "PostgreSQL"],
-      gradient: "from-purple-400 to-pink-600",
-      link: "#"
-    },
-    {
-      id: 3,
       title: "Weather Dashboard",
       description: "A responsive weather dashboard with location-based forecasts",
       technologies: ["React", "API Integration", "Chart.js"],
+      image: weatherImage,
       gradient: "from-pink-400 to-blue-600",
-      link: "#"
+      liveLink: "https://weather.benjenriquez.com/",
     },
     {
-      id: 4,
-      title: "Blog Platform",
-      description: "A modern blog platform with content management system",
-      technologies: ["React", "Node.js", "MySQL"],
-      gradient: "from-blue-500 to-purple-500",
-      link: "#"
-    },
-    {
-      id: 5,
+      id: 3,
       title: "Portfolio Website",
       description: "A responsive portfolio website showcasing my work and skills",
       technologies: ["React", "Tailwind CSS", "Vite"],
+      image: portfolioImage,
       gradient: "from-purple-500 to-pink-500",
-      link: "#"
+      link: "https://benjenriquez.com/"
     },
     {
-      id: 6,
-      title: "Social Media Dashboard",
-      description: "Analytics dashboard for social media management",
-      technologies: ["React", "D3.js", "Firebase"],
-      gradient: "from-pink-500 to-blue-500",
-      link: "#"
+      id: 4,
+      title: "Casaverde Restaurant Website",
+      description: "A responsive restaurant website designed to showcase Casaverde’s menu, brand identity, store information, and customer-friendly browsing experience.",
+      technologies: ["WordPress", "MySQL", "Docker"],
+      image: casaverdeImage,
+      gradient: "from-purple-500 to-pink-500",
+      liveLink: "https://casaverde.benjenriquez.com/"
     },
     {
-      id: 7,
-      title: "VirtuCore Digital Solutions",
-      description: "Professional business website for virtual assistant services with modern design and integrated consultation features",
-      technologies: ["React", "Tailwind CSS", "Node.js", "Contact Forms"],
-      gradient: "from-purple-600 to-blue-600",
-      image: virtucoreImage,
-      liveLink: "https://virtucoreoutsourcing.com",
-      sourceLink: "https://github.com/BenjaminEnriquez/virtucoredigitalsolutions"
+      id: 5,
+      title: "Starland Foundation Website",
+      description: "A responsive non-profit organization website built for Starland Foundation, showcasing its advocacy, community programs, mission, and initiatives for underserved and vulnerable sectors.",
+      technologies: ["WordPress", "MySQL", "Docker"],
+      image: starlandImage,
+      gradient: "from-blue-500 to-cyan-600",
+      liveLink: "https://starlandfoundation.ph/"
     }
   ];
 
@@ -130,14 +118,14 @@ const Portfolio = () => {
                     >
                       View Project
                     </a>
-                    <a 
+                    {/* <a 
                       href={project.sourceLink || "#"} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:border-gray-400 transition-colors duration-200 text-sm font-medium inline-block"
                     >
                       Source Code
-                    </a>
+                    </a> */}
                   </div>
                 </div>
               </div>

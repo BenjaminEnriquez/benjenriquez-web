@@ -151,8 +151,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-gray-900 mb-1">Email</h3>
-                    <a href="mailto:benjamin.enriquez@email.com" className="text-gray-600 hover:text-blue-600 transition-colors">
-                      benjamin.enriquez@email.com
+                    <a href="mailto:benriquezbusiness@gmail.com" className="text-gray-600 hover:text-blue-600 transition-colors">
+                      benriquezbusiness@gmail.com
                     </a>
                   </div>
                 </div>
@@ -163,8 +163,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-gray-900 mb-1">Phone</h3>
-                    <a href="tel:+15551234567" className="text-gray-600 hover:text-blue-600 transition-colors">
-                      +1 (555) 123-4567
+                    <a href="tel:+639277740619" className="text-gray-600 hover:text-blue-600 transition-colors">
+                      +63927 774 0619
                     </a>
                   </div>
                 </div>
@@ -175,7 +175,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-gray-900 mb-1">Location</h3>
-                    <p className="text-gray-600">Your City, Your Country</p>
+                    <p className="text-gray-600">Cebu City, Philippines</p>
                   </div>
                 </div>
               </div>
@@ -184,14 +184,11 @@ const Contact = () => {
             <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
               <h3 className="text-lg font-bold text-gray-900 mb-6">Connect</h3>
               <div className="flex space-x-4">
-                <a href="https://linkedin.com/in/benjamin-enriquez" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                <a href="https://www.linkedin.com/in/benjamin-jr-e-99aaa537b/" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
                   LinkedIn
                 </a>
-                <a href="https://github.com/benjamin-enriquez" target="_blank" rel="noopener noreferrer" className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition-colors duration-200">
+                <a href="https://github.com/BenjaminEnriquez" target="_blank" rel="noopener noreferrer" className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition-colors duration-200">
                   GitHub
-                </a>
-                <a href="https://twitter.com/benjamin_dev" target="_blank" rel="noopener noreferrer" className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors duration-200">
-                  Twitter
                 </a>
               </div>
             </div>

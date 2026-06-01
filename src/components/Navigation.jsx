@@ -16,7 +16,7 @@ const Navigation = () => {
               BE.
             </Link>
           </div>
-          <div className="flex space-x-8">
+          <div className="flex space-x-4 sm:space-x-8">
             <Link
               to="/"
               className={`text-sm font-medium transition-colors ${
@@ -40,6 +40,14 @@ const Navigation = () => {
               }`}
             >
               Portfolio
+            </Link>
+            <Link
+              to="/services"
+              className={`text-sm font-medium transition-colors ${
+                isActive('/services') ? 'text-blue-600 border-b-2 border-blue-600 pb-1' : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Services
             </Link>
             <Link
               to="/contact"

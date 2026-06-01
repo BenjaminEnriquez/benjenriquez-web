@@ -1,6 +1,34 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { EMAILJS_CONFIG, createTemplateParams } from '../config/emailjs';
+
+const contactMethods = [
+  {
+    label: 'Email',
+    value: 'benriquezbusiness@gmail.com',
+    href: 'mailto:benriquezbusiness@gmail.com'
+  },
+  {
+    label: 'Phone',
+    value: '+63927 774 0619',
+    href: 'tel:+639277740619'
+  },
+  {
+    label: 'Location',
+    value: 'Cebu City, Philippines'
+  }
+];
+
+const socialLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/benjamin-jr-e-99aaa537b/'
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/BenjaminEnriquez'
+  }
+];
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,21 +37,21 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  
+
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+
+    setFormData((prev) => ({
       ...prev,
       [name]: value
     }));
-    
-    // Clear error when user starts typing
+
     if (errors[name]) {
-      setErrors(prev => ({
+      setErrors((prev) => ({
         ...prev,
         [name]: ''
       }));
@@ -32,69 +60,63 @@ const Contact = () => {
 
   const validateForm = () => {
     const newErrors = {};
-    
+
     if (!formData.name.trim()) {
       newErrors.name = 'Name is required';
     }
-    
+
     if (!formData.email.trim()) {
       newErrors.email = 'Email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address';
     }
-    
+
     if (!formData.subject.trim()) {
       newErrors.subject = 'Subject is required';
     }
-    
+
     if (!formData.message.trim()) {
       newErrors.message = 'Message is required';
     } else if (formData.message.trim().length < 10) {
       newErrors.message = 'Message must be at least 10 characters long';
     }
-    
+
     return newErrors;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
     const newErrors = validateForm();
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
-    
+
     setIsSubmitting(true);
-    
+
     try {
-      // Check if EmailJS is configured
-      if (EMAILJS_CONFIG.SERVICE_ID === 'your_service_id' || 
-          EMAILJS_CONFIG.TEMPLATE_ID === 'your_template_id' || 
-          EMAILJS_CONFIG.PUBLIC_KEY === 'your_public_key') {
-        
-        // Simulate email sending for demo purposes
-        console.log('EmailJS not configured yet. Form data:', formData);
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        
-        setErrors({ 
-          submit: 'EmailJS is not configured yet. Please check the setup instructions in the console.' 
+      if (
+        EMAILJS_CONFIG.SERVICE_ID === 'your_service_id' ||
+        EMAILJS_CONFIG.TEMPLATE_ID === 'your_template_id' ||
+        EMAILJS_CONFIG.PUBLIC_KEY === 'your_public_key'
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        setErrors({
+          submit: 'EmailJS is not configured yet. Please use the email or phone contact details for now.'
         });
         return;
       }
-      
-      // Send email using EmailJS
+
       const templateParams = createTemplateParams(formData);
-      
-      const result = await emailjs.send(
+
+      await emailjs.send(
         EMAILJS_CONFIG.SERVICE_ID,
         EMAILJS_CONFIG.TEMPLATE_ID,
         templateParams,
         EMAILJS_CONFIG.PUBLIC_KEY
       );
-      
-      console.log('Email sent successfully:', result);
-      
+
       setIsSubmitted(true);
       setFormData({
         name: '',
@@ -102,122 +124,87 @@ const Contact = () => {
         subject: '',
         message: ''
       });
-      
-      // Reset success message after 5 seconds
+
       setTimeout(() => {
         setIsSubmitted(false);
       }, 5000);
-      
     } catch (error) {
       console.error('Error sending email:', error);
-      setErrors({ 
-        submit: 'There was an error sending your message. Please try again later.' 
+      setErrors({
+        submit: 'There was an error sending your message. Please try again later.'
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const [pageLoaded, setPageLoaded] = useState(false);
-
-  useEffect(() => {
-    setPageLoaded(true);
-  }, []);
-
   return (
-    <div className={`min-h-screen bg-white relative transition-opacity duration-1000 ${pageLoaded ? 'opacity-100' : 'opacity-0'}`}>
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="mb-16">
-          <h1 className="text-6xl font-bold text-gray-900 mb-4">
-            Get In Touch
+    <main className="min-h-screen bg-white">
+      <section className="bg-slate-950 px-4 py-14 text-white sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-bold uppercase tracking-[0.25em] text-emerald-300">Contact</p>
+          <h1 className="mt-5 max-w-4xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            Tell me what you want to build.
           </h1>
-          <div className="text-xl text-gray-600 font-mono mb-6">
-            <span className="text-blue-600">$</span> contact --email --message
-          </div>
-          <p className="text-lg text-gray-700 max-w-2xl leading-relaxed">
-            I'd love to hear from you! Whether you have a project in mind or just want to chat.
+          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg sm:leading-8">
+            Share the project goals, timeline, and any context you already have.
+            I will get back to you with a practical next step.
           </p>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div className="space-y-8">
-            <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-8">Contact Information</h2>
-              
-              <div className="space-y-6">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <span className="text-white text-xl">📧</span>
+      <section className="px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <aside className="space-y-6">
+            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:rounded-[2rem] sm:p-8">
+              <h2 className="text-2xl font-bold text-slate-950">Contact details</h2>
+              <div className="mt-8 space-y-5">
+                {contactMethods.map((method) => (
+                  <div key={method.label} className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{method.label}</p>
+                    {method.href ? (
+                      <a href={method.href} className="mt-2 block font-semibold text-slate-950 hover:text-blue-600">
+                        {method.value}
+                      </a>
+                    ) : (
+                      <p className="mt-2 font-semibold text-slate-950">{method.value}</p>
+                    )}
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-1">Email</h3>
-                    <a href="mailto:benriquezbusiness@gmail.com" className="text-gray-600 hover:text-blue-600 transition-colors">
-                      benriquezbusiness@gmail.com
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <span className="text-white text-xl">📱</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-1">Phone</h3>
-                    <a href="tel:+639277740619" className="text-gray-600 hover:text-blue-600 transition-colors">
-                      +63927 774 0619
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <span className="text-white text-xl">📍</span>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-1">Location</h3>
-                    <p className="text-gray-600">Cebu City, Philippines</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
-            
-            <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
-              <h3 className="text-lg font-bold text-gray-900 mb-6">Connect</h3>
-              <div className="flex space-x-4">
-                <a href="https://www.linkedin.com/in/benjamin-jr-e-99aaa537b/" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
-                  LinkedIn
-                </a>
-                <a href="https://github.com/BenjaminEnriquez" target="_blank" rel="noopener noreferrer" className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition-colors duration-200">
-                  GitHub
-                </a>
+
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:rounded-[2rem] sm:p-8">
+              <h2 className="text-2xl font-bold text-slate-950">Connect</h2>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl bg-slate-950 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-600"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
             </div>
-          </div>
+          </aside>
 
-          <div>
-            <div className="bg-white rounded-2xl p-8 border border-gray-200 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-900 mb-8">Send Message</h2>
-              
-              {isSubmitted && (
-                <div className="mb-6 p-4 bg-green-500/20 border border-green-400/30 rounded-lg backdrop-blur-sm">
-                  <div className="flex">
-                    <div className="flex-shrink-0">
-                      <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                    </div>
-                    <div className="ml-3">
-                      <p className="text-sm text-green-300">
-                        Thank you for your message! I'll get back to you soon.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200 sm:rounded-[2rem] sm:p-6 md:p-8">
+            <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl">Project inquiry</h2>
+
+            {isSubmitted && (
+              <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800">
+                Thank you for your message. I will get back to you soon.
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="block text-sm text-gray-300 mb-2 font-medium">
+                  <label htmlFor="name" className="block text-sm font-bold text-slate-700">
                     Your Name
                   </label>
                   <input
@@ -226,14 +213,16 @@ const Contact = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-gray-50 border-2 ${errors.name ? 'border-red-500' : 'border-gray-200'} rounded-lg focus:border-blue-500 focus:ring-0 text-gray-900 placeholder-gray-500 transition-colors duration-200`}
+                    className={`mt-2 w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition-colors focus:border-blue-500 ${
+                      errors.name ? 'border-red-400' : 'border-slate-200'
+                    }`}
                     placeholder="Enter your name"
                   />
-                  {errors.name && <p className="mt-1 text-sm text-red-400">{errors.name}</p>}
+                  {errors.name && <p className="mt-2 text-sm font-medium text-red-600">{errors.name}</p>}
                 </div>
-                
+
                 <div>
-                  <label htmlFor="email" className="block text-sm text-gray-300 mb-2 font-medium">
+                  <label htmlFor="email" className="block text-sm font-bold text-slate-700">
                     Email Address
                   </label>
                   <input
@@ -242,77 +231,71 @@ const Contact = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-gray-50 border-2 ${errors.email ? 'border-red-500' : 'border-gray-200'} rounded-lg focus:border-blue-500 focus:ring-0 text-gray-900 placeholder-gray-500 transition-colors duration-200`}
+                    className={`mt-2 w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition-colors focus:border-blue-500 ${
+                      errors.email ? 'border-red-400' : 'border-slate-200'
+                    }`}
                     placeholder="Enter your email"
                   />
-                  {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email}</p>}
+                  {errors.email && <p className="mt-2 text-sm font-medium text-red-600">{errors.email}</p>}
                 </div>
-                
-                <div>
-                  <label htmlFor="subject" className="block text-sm text-gray-300 mb-2 font-medium">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-gray-50 border-2 ${errors.subject ? 'border-red-500' : 'border-gray-200'} rounded-lg focus:border-blue-500 focus:ring-0 text-gray-900 placeholder-gray-500 transition-colors duration-200`}
-                    placeholder="Enter subject"
-                  />
-                  {errors.subject && <p className="mt-1 text-sm text-red-400">{errors.subject}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="subject" className="block text-sm font-bold text-slate-700">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className={`mt-2 w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition-colors focus:border-blue-500 ${
+                    errors.subject ? 'border-red-400' : 'border-slate-200'
+                  }`}
+                  placeholder="Website redesign, web app, maintenance..."
+                />
+                {errors.subject && <p className="mt-2 text-sm font-medium text-red-600">{errors.subject}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-bold text-slate-700">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  rows="7"
+                  className={`mt-2 w-full resize-none rounded-xl border-2 bg-slate-50 px-4 py-3 text-slate-950 outline-none transition-colors focus:border-blue-500 ${
+                    errors.message ? 'border-red-400' : 'border-slate-200'
+                  }`}
+                  placeholder="Tell me about your project, goals, timeline, and budget range if available."
+                />
+                {errors.message && <p className="mt-2 text-sm font-medium text-red-600">{errors.message}</p>}
+              </div>
+
+              {errors.submit && (
+                <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+                  {errors.submit}
                 </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-sm text-gray-300 mb-2 font-medium">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows="6"
-                    className={`w-full px-4 py-3 bg-gray-50 border-2 ${errors.message ? 'border-red-500' : 'border-gray-200'} rounded-lg focus:border-blue-500 focus:ring-0 text-gray-900 placeholder-gray-500 resize-none transition-colors duration-200`}
-                    placeholder="Enter your message"
-                  />
-                  {errors.message && <p className="mt-1 text-sm text-red-400">{errors.message}</p>}
-                </div>
-                
-                {errors.submit && (
-                  <div className="p-3 bg-red-500/20 border border-red-400/30 rounded-lg backdrop-blur-sm">
-                    <p className="text-sm text-red-300">{errors.submit}</p>
-                  </div>
-                )}
-                
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`w-full ${
-                    isSubmitting 
-                      ? 'bg-gray-400 cursor-not-allowed' 
-                      : 'bg-blue-600 hover:bg-blue-700'
-                  } text-white py-4 px-8 rounded-lg transition-colors duration-200 font-medium flex items-center justify-center space-x-2`}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <span>Send Message</span>
-                  )}
-                </button>
-              </form>
-            </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className={`w-full rounded-xl px-8 py-4 text-sm font-bold text-white transition-colors ${
+                  isSubmitting ? 'cursor-not-allowed bg-slate-400' : 'bg-blue-600 hover:bg-blue-700'
+                }`}
+              >
+                {isSubmitting ? 'Sending...' : 'Send Message'}
+              </button>
+            </form>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

@@ -1,118 +1,131 @@
-import { useState, useEffect } from 'react';
 import SkillIcon from '../components/SkillIcon';
 import profileImage from '../assets/me.jpg';
 
+const skills = ['JavaScript', 'React', 'Node.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Git', 'MongoDB'];
+
+const principles = [
+  {
+    title: 'Clarity first',
+    description: 'I start by understanding the goal, users, and constraints so the build solves the right problem.'
+  },
+  {
+    title: 'Maintainable code',
+    description: 'I keep components, APIs, and data flows readable so the product can keep improving after launch.'
+  },
+  {
+    title: 'Useful interfaces',
+    description: 'I design screens around real workflows, clear content, and responsive behavior across devices.'
+  },
+  {
+    title: 'Steady delivery',
+    description: 'I work in practical milestones, communicate tradeoffs, and keep projects moving toward release.'
+  }
+];
+
+const experience = [
+  'Building React frontends with reusable components and clean state management.',
+  'Creating Node.js APIs and integrating third-party services.',
+  'Developing WordPress and business websites for organizations and local brands.',
+  'Improving performance, responsiveness, accessibility, and deployment workflows.'
+];
+
 const About = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
   return (
-    <div className={`min-h-screen bg-white relative transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="mb-16">
-          <h1 className="text-6xl font-bold text-gray-900 mb-4">
-            About Me
-          </h1>
-          <div className="text-xl text-gray-600 font-mono">
-            <span className="text-blue-600">$</span> whoami
-          </div>
-        </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+    <main className="min-h-screen bg-white">
+      <section className="bg-slate-50 px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div>
-            <div className="bg-gray-100 rounded-3xl h-96 overflow-hidden border border-gray-200">
-              <img 
-                src={profileImage} 
-                alt="Benjamin Enriquez Jr." 
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">About</p>
+            <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl md:text-6xl">
+              I build web products with care for both people and code.
+            </h1>
+            <p className="mt-5 text-base leading-7 text-slate-600 sm:mt-6 sm:text-lg sm:leading-8">
+              I am Benj Enriquez, a software engineer focused on modern web
+              applications, business websites, and practical digital tools. My work
+              blends frontend craft, backend implementation, and product thinking.
+            </p>
           </div>
-          
-          <div className="space-y-6">
-            <h2 className="text-4xl font-bold text-gray-900">
-              Hi, I'm <span className="text-blue-600">Benj!</span>
-            </h2>
-            <p className="text-gray-700 leading-relaxed text-lg">
-              I'm a dedicated developer with a passion for creating exceptional web experiences. 
-              My journey in software development started with curiosity and has evolved into a 
-              deep commitment to crafting clean, efficient, and user-friendly applications.
-            </p>
-            <p className="text-gray-700 leading-relaxed text-lg">
-              I specialize in modern web technologies including React, JavaScript, and Node.js, 
-              always staying current with the latest industry trends and best practices.
-            </p>
-            
-            <div className="pt-4">
-              <h3 className="text-xl font-bold text-gray-900 mb-6">Technical Skills</h3>
-              <div className="grid grid-cols-4 gap-4">
-                {['JavaScript', 'React', 'Node.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Git', 'MongoDB'].map((skill) => (
-                  <div 
-                    key={skill} 
-                    className="text-center group"
-                  >
-                    <div className="w-12 h-12 bg-white rounded-full mx-auto mb-2 flex items-center justify-center shadow-sm border border-gray-200 group-hover:shadow-md transition-shadow duration-200">
-                      <SkillIcon skill={skill} />
-                    </div>
-                    <span className="text-gray-700 text-xs font-medium">{skill}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-            <div className="flex space-x-4 pt-6">
-              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
-                Download Resume
-              </button>
-              <button className="border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:border-gray-400 transition-colors duration-200 font-medium">
-                Contact Me
-              </button>
-            </div>
+
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200 sm:rounded-[2rem] sm:p-3">
+            <img
+              src={profileImage}
+              alt="Benjamin Enriquez Jr."
+              className="h-80 w-full rounded-2xl object-cover sm:h-[32rem] sm:rounded-[1.5rem]"
+            />
           </div>
         </div>
-        
-        <div className="border-t border-gray-200 pt-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">
-            My Approach
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              {
-                title: "Design Thinking",
-                description: "I believe in user-centered design principles and creating interfaces that are both beautiful and functional. Every project starts with understanding the user's needs."
-              },
-              {
-                title: "Clean Code",
-                description: "Writing maintainable, scalable code is a priority. I follow best practices and modern development patterns to ensure long-term project success."
-              },
-              {
-                title: "Continuous Learning",
-                description: "The tech industry evolves rapidly, and I stay current with the latest tools, frameworks, and methodologies through constant learning and experimentation."
-              },
-              {
-                title: "Collaboration",
-                description: "Great products are built by great teams. I value open communication, feedback, and working together to achieve common goals."
-              }
-            ].map((approach) => (
-              <div 
-                key={approach.title}
-                className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200"
-              >
-                <h3 className="text-xl font-bold text-gray-900 mb-4">
-                  {approach.title}
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  {approach.description}
-                </p>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-emerald-600">Experience</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              The kind of work I handle.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              I work across the parts of a web product that matter most: interface,
+              data, deployment, reliability, and maintainability.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {experience.map((item, index) => (
+              <div key={item} className="flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-sm font-bold text-white">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p className="text-slate-700">{item}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="border-y border-slate-200 bg-slate-50 px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">Technology</p>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Core stack.</h2>
+            </div>
+            <p className="max-w-xl text-slate-600">
+              I choose familiar, proven tools that are productive for development
+              and practical for long-term maintenance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            {skills.map((skill) => (
+              <div key={skill} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50">
+                  <SkillIcon skill={skill} />
+                </div>
+                <p className="text-sm font-bold text-slate-950">{skill}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10">
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-emerald-600">Approach</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">How I think about projects.</h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {principles.map((principle) => (
+              <div key={principle.title} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                <h3 className="text-xl font-bold text-slate-950">{principle.title}</h3>
+                <p className="mt-3 leading-7 text-slate-600">{principle.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 };
 

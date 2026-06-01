@@ -3,148 +3,170 @@ import weatherImage from '../assets/weather.png';
 import portfolioImage from '../assets/benj.png';
 import casaverdeImage from '../assets/casaverde.png';
 import starlandImage from '../assets/starland.png';
+import accountingImage from '../assets/accounting.png';
+
+const projects = [
+  {
+    id: 6,
+    title: "Accounting Management System",
+    description: "A web-based accounting system designed to manage financial records, track income and expenses, monitor transactions, and provide organized reports through a clean admin dashboard.",
+    technologies: ["React", "Node.js", "MongoDB"],
+    image: accountingImage,
+    gradient: "from-emerald-500 to-teal-600",
+    liveLink: "https://accounting.benjenriquez.com/"
+  },
+  {
+    id: 1,
+    title: 'ShopHub E-Commerce Platform',
+    description: 'A full-stack commerce experience with product browsing, secure checkout, authentication, and admin-oriented workflows.',
+    technologies: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+    image: shophubImage,
+    liveLink: 'https://ecommerce.benjenriquez.com',
+    sourceLink: 'https://github.com/BenjaminEnriquez/ShopHub',
+    type: 'Full-stack app'
+  },
+  {
+    id: 2,
+    title: 'Weather Dashboard',
+    description: 'A responsive weather interface with location-based forecasts and API-powered data views.',
+    technologies: ['React', 'API Integration', 'Chart.js'],
+    image: weatherImage,
+    liveLink: 'https://weather.benjenriquez.com/',
+    type: 'Frontend app'
+  },
+  {
+    id: 3,
+    title: 'Portfolio Website',
+    description: 'A responsive personal website built to present projects, skills, and contact paths clearly.',
+    technologies: ['React', 'Tailwind CSS', 'Vite'],
+    image: portfolioImage,
+    liveLink: 'https://benjenriquez.com/',
+    type: 'Personal site'
+  },
+  {
+    id: 4,
+    title: 'Casaverde Restaurant Website',
+    description: 'A customer-friendly restaurant website for menu discovery, brand presence, and store information.',
+    technologies: ['WordPress', 'MySQL', 'Docker'],
+    image: casaverdeImage,
+    liveLink: 'https://casaverde.benjenriquez.com/',
+    type: 'Business website'
+  },
+  {
+    id: 5,
+    title: 'Starland Foundation Website',
+    description: 'A non-profit organization website highlighting advocacy, programs, mission, and community initiatives.',
+    technologies: ['WordPress', 'MySQL', 'Docker'],
+    image: starlandImage,
+    liveLink: 'https://starlandfoundation.ph/',
+    type: 'Organization website'
+  }
+];
 
 const Portfolio = () => {
-
-  const projects = [
-    {
-      id: 1,
-      title: "ShopHub E-Commerce Platform",
-      description: "A modern full-stack e-commerce platform featuring secure checkout, product management, and user authentication",
-      technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-      gradient: "from-purple-500 to-indigo-600",
-      image: shophubImage,
-      liveLink: "https://ecommerce.benjenriquez.com",
-      sourceLink: "https://github.com/BenjaminEnriquez/ShopHub"
-    },
-    {
-      id: 2,
-      title: "Weather Dashboard",
-      description: "A responsive weather dashboard with location-based forecasts",
-      technologies: ["React", "API Integration", "Chart.js"],
-      image: weatherImage,
-      gradient: "from-pink-400 to-blue-600",
-      liveLink: "https://weather.benjenriquez.com/",
-    },
-    {
-      id: 3,
-      title: "Portfolio Website",
-      description: "A responsive portfolio website showcasing my work and skills",
-      technologies: ["React", "Tailwind CSS", "Vite"],
-      image: portfolioImage,
-      gradient: "from-purple-500 to-pink-500",
-      link: "https://benjenriquez.com/"
-    },
-    {
-      id: 4,
-      title: "Casaverde Restaurant Website",
-      description: "A responsive restaurant website designed to showcase Casaverde’s menu, brand identity, store information, and customer-friendly browsing experience.",
-      technologies: ["WordPress", "MySQL", "Docker"],
-      image: casaverdeImage,
-      gradient: "from-purple-500 to-pink-500",
-      liveLink: "https://casaverde.benjenriquez.com/"
-    },
-    {
-      id: 5,
-      title: "Starland Foundation Website",
-      description: "A responsive non-profit organization website built for Starland Foundation, showcasing its advocacy, community programs, mission, and initiatives for underserved and vulnerable sectors.",
-      technologies: ["WordPress", "MySQL", "Docker"],
-      image: starlandImage,
-      gradient: "from-blue-500 to-cyan-600",
-      liveLink: "https://starlandfoundation.ph/"
-    }
-  ];
+  const featuredProject = projects[0];
+  const remainingProjects = projects.slice(1);
 
   return (
-    <div className="min-h-screen bg-white relative transition-opacity duration-1000 opacity-100">
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="mb-16">
-          <h1 className="text-6xl font-bold text-gray-900 mb-4">
-            Portfolio
+    <main className="min-h-screen bg-white">
+      <section className="bg-slate-950 px-4 py-14 text-white sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-bold uppercase tracking-[0.25em] text-emerald-300">Portfolio</p>
+          <h1 className="mt-5 max-w-4xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            Selected projects across apps, websites, and product interfaces.
           </h1>
-          <div className="text-xl text-gray-600 font-mono mb-6">
-            <span className="text-blue-600">$</span> ls -la projects/
-          </div>
-          <p className="text-lg text-gray-700 max-w-2xl leading-relaxed">
-            Here are some of the projects I've worked on, showcasing my skills in 
-            web development and problem-solving.
+          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg sm:leading-8">
+            A sample of recent work covering React applications, WordPress builds,
+            e-commerce, API integrations, and responsive web experiences.
           </p>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div 
-              key={project.id} 
-              className="group cursor-pointer"
+      <section className="px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">Featured</p>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{featuredProject.title}</h2>
+            </div>
+            <a
+              href={featuredProject.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700"
             >
-              <div className="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200">
-                <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center relative overflow-hidden`}>
-                  {project.image ? (
-                    <img 
-                      src={project.image} 
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-white text-lg font-semibold">Preview</span>
-                  )}
+              View Project
+            </a>
+          </div>
+
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200 sm:rounded-[2rem]">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr]">
+              <img
+                src={featuredProject.image}
+                alt={featuredProject.title}
+                className="h-80 w-full object-cover lg:h-full"
+              />
+              <div className="p-8 md:p-10">
+                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">
+                  {featuredProject.type}
+                </span>
+                <p className="mt-6 text-lg leading-8 text-slate-700">{featuredProject.description}</p>
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {featuredProject.technologies.map((tech) => (
+                    <span key={tech} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-                
-                <div className="p-6 space-y-4">
-                  <h3 className="text-xl font-bold text-gray-900">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {project.description}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2 pt-2">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10">
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">More work</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Project library.</h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {remainingProjects.map((project) => (
+              <article key={project.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-64 w-full object-cover"
+                />
+                <div className="p-6">
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">{project.type}</span>
+                    <a
+                      href={project.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-bold text-blue-600 hover:text-blue-700"
+                    >
+                      Visit
+                    </a>
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-950">{project.title}</h3>
+                  <p className="mt-3 leading-7 text-slate-600">{project.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
-                      <span 
-                        key={tech} 
-                        className="text-xs text-blue-600 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full"
-                      >
+                      <span key={tech} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
                         {tech}
                       </span>
                     ))}
                   </div>
-
-                  <div className="flex space-x-3 pt-4">
-                    <a 
-                      href={project.liveLink || project.link} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm font-medium inline-block"
-                    >
-                      View Project
-                    </a>
-                    {/* <a 
-                      href={project.sourceLink || "#"} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:border-gray-400 transition-colors duration-200 text-sm font-medium inline-block"
-                    >
-                      Source Code
-                    </a> */}
-                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-16">
-          <div className="bg-gray-50 rounded-3xl p-8 border border-gray-200 max-w-md mx-auto">
-            <p className="text-gray-700 mb-6 text-lg">
-              Interested in seeing more of my work?
-            </p>
-            <button className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
-              View All Projects
-            </button>
+              </article>
+            ))}
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

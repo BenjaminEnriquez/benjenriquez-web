@@ -1,210 +1,183 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SkillIcon from '../components/SkillIcon';
 import profileImage from '../assets/me.jpg';
 
+const commands = [
+  'build responsive products',
+  'ship full-stack features',
+  'design clean interfaces',
+  'maintain scalable systems'
+];
+
+const highlights = [
+  { label: 'Focus', value: 'Full-stack web' },
+  { label: 'Location', value: 'Cebu City, PH' },
+  { label: 'Work style', value: 'Remote ready' }
+];
+
+const featuredServices = [
+  'React application development',
+  'Node.js API implementation',
+  'Business website builds',
+  'Performance and maintenance'
+];
+
+const skills = ['JavaScript', 'React', 'Node.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Git', 'MongoDB'];
+
 const Home = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [showPreloader, setShowPreloader] = useState(true);
   const [currentCommand, setCurrentCommand] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
-  
-  const commands = [
-    '--full-stack --frontend',
-    '--react --node.js',
-    '--javascript --typescript',
-    '--web --mobile'
-  ];
-
-  useEffect(() => {
-    // Mark that user has visited and show preloader for 2 seconds
-    sessionStorage.setItem('hasVisited', 'true');
-    
-    const timer = setTimeout(() => {
-      setShowPreloader(false);
-      setIsLoaded(true);
-    }, 2000);
-    
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     let timeout;
     const currentText = commands[currentCommand];
-    
+
     if (isTyping) {
       if (displayText.length < currentText.length) {
         timeout = setTimeout(() => {
           setDisplayText(currentText.slice(0, displayText.length + 1));
-        }, 100);
+        }, 70);
       } else {
         timeout = setTimeout(() => {
           setIsTyping(false);
-        }, 2000);
+        }, 1400);
       }
+    } else if (displayText.length > 0) {
+      timeout = setTimeout(() => {
+        setDisplayText(displayText.slice(0, -1));
+      }, 35);
     } else {
-      if (displayText.length > 0) {
-        timeout = setTimeout(() => {
-          setDisplayText(displayText.slice(0, -1));
-        }, 50);
-      } else {
-        setCurrentCommand((prev) => (prev + 1) % commands.length);
-        setIsTyping(true);
-      }
+      setCurrentCommand((prev) => (prev + 1) % commands.length);
+      setIsTyping(true);
     }
-    
-    return () => clearTimeout(timeout);
-  }, [displayText, isTyping, currentCommand, commands]);
 
-  // Preloader component
-  if (showPreloader) {
-    return (
-      <div className="fixed inset-0 bg-white z-50 flex items-center justify-center min-h-screen">
-        <div className="flex items-center justify-center space-x-6">
-          <div className="text-9xl font-bold text-blue-600 preloader-bounce flex items-center justify-center">
-            B
-          </div>
-          <div className="text-9xl font-bold text-gray-900 preloader-bounce flex items-center justify-center" style={{animationDelay: '300ms'}}>
-            E
-          </div>
-        </div>
-      </div>
-    );
-  }
+    return () => clearTimeout(timeout);
+  }, [displayText, isTyping, currentCommand]);
 
   return (
-    <div className={`min-h-screen bg-white relative transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-      {/* Hero Section */}
-      <section className="py-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="mb-16">
-            {/* Clean, minimal heading */}
-            <h1 className="text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              Benj Enriquez
-            </h1>
-            
-            {/* Developer tagline with typing animation */}
-            <div className="text-2xl text-gray-600 mb-8 font-mono h-8">
-              <span className="text-blue-600">$</span> developer {displayText}
-              <span className="animate-pulse">|</span>
+    <main className="min-h-screen bg-white">
+      <section className="border-b border-slate-200 bg-slate-50">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
+          <div>
+            <div className="mb-6 inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-sm">
+              Available for web development projects
             </div>
-            
-            {/* Clean description */}
-            <p className="text-xl text-gray-700 max-w-3xl leading-relaxed mb-12">
-              Building modern web applications with clean code and thoughtful design. 
-              Passionate about creating exceptional user experiences through technology.
+            <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl md:text-7xl">
+              Software engineer building practical web products.
+            </h1>
+            <div className="mt-6 min-h-8 text-base font-medium text-slate-600 sm:text-lg md:mt-8 md:text-xl">
+              <span className="font-mono text-blue-600">$</span> {displayText}
+              <span className="ml-1 animate-pulse text-blue-600">|</span>
+            </div>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              I turn business ideas into modern websites, dashboards, and full-stack
+              applications with clean UI, maintainable code, and reliable delivery.
             </p>
-            
-            {/* Action buttons */}
-            <div className="flex space-x-4">
-              <Link to="/portfolio" className="bg-blue-600 text-white px-8 py-4 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-200 inline-block">
+
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
+              <Link
+                to="/portfolio"
+                className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-700"
+              >
                 View Projects
               </Link>
-              <Link to="/contact" className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg font-medium hover:border-gray-400 transition-colors duration-200 inline-block">
-                Contact Me
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-4 text-sm font-bold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-100"
+              >
+                Explore Services
               </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Code snippet section */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-gray-900 rounded-xl p-6 font-mono text-sm overflow-hidden shadow-xl">
-            <div className="flex items-center mb-4">
-              <div className="flex space-x-2">
-                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              </div>
-              <span className="ml-4 text-gray-400">developer.js</span>
+          <div className="relative">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-200 sm:rounded-[2rem]">
+              <img
+                src={profileImage}
+                alt="Benj Enriquez"
+                className="h-80 w-full object-cover sm:h-[30rem]"
+              />
             </div>
-            <div className="space-y-1 text-gray-300">
-              <div><span className="text-blue-400">const</span> <span className="text-yellow-300">developer</span> = {'{'}</div>
-              <div className="ml-4"><span className="text-green-400">name</span>: <span className="text-orange-400">'Benj Enriquez'</span>,</div>
-              <div className="ml-4"><span className="text-green-400">role</span>: <span className="text-orange-400">'Full Stack Developer'</span>,</div>
-              <div className="ml-4"><span className="text-green-400">skills</span>: [<span className="text-orange-400">'React'</span>, <span className="text-orange-400">'Node.js'</span>, <span className="text-orange-400">'TypeScript'</span>],</div>
-              <div className="ml-4"><span className="text-green-400">location</span>: <span className="text-orange-400">'Remote'</span></div>
-              <div>{'}'};</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12">About</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div className="space-y-6">
-              <p className="text-lg text-gray-700 leading-relaxed">
-                I'm a dedicated developer with a passion for creating exceptional web experiences. 
-                My journey in software development started with curiosity and has evolved into a 
-                deep commitment to crafting clean, efficient, and user-friendly applications.
-              </p>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                I specialize in modern web technologies including React, JavaScript, and Node.js, 
-                always staying current with the latest industry trends and best practices.
-              </p>
-              <div className="pt-4">
-                <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
-                  Learn more about my experience →
-                </a>
-              </div>
-            </div>
-            <div className="flex justify-center">
-              <div className="w-64 h-64 bg-gray-100 rounded-2xl overflow-hidden border border-gray-200">
-                <img 
-                  src={profileImage} 
-                  alt="Benj Enriquez" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12">Technologies</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {['JavaScript', 'React', 'Node.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Git', 'MongoDB'].map((skill) => (
-              <div 
-                key={skill} 
-                className="text-center group"
-              >
-                <div className="w-16 h-16 bg-white rounded-xl mx-auto mb-4 flex items-center justify-center shadow-sm border border-gray-200 group-hover:shadow-md transition-shadow duration-200">
-                  <SkillIcon skill={skill} />
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {highlights.map((item) => (
+                <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{item.label}</p>
+                  <p className="mt-2 text-sm font-bold text-slate-950">{item.value}</p>
                 </div>
-                <span className="text-gray-700 text-sm font-medium">{skill}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-blue-600">What I do</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              Product-minded engineering for the web.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              I help teams and businesses launch polished web experiences, improve
+              existing products, and build the technical foundations needed to scale.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {featuredServices.map((service) => (
+              <div key={service} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="mb-5 h-2 w-12 rounded-full bg-emerald-500" />
+                <h3 className="text-lg font-bold text-slate-950">{service}</h3>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="bg-white rounded-3xl p-12 border border-gray-200 shadow-sm">
-            <h2 className="text-4xl font-bold mb-8 text-gray-900">
-              Let's Work Together
-            </h2>
-            <p className="text-lg text-gray-700 mb-8 max-w-2xl mx-auto">
-              I'm always interested in new opportunities and challenges. 
-              Let's discuss how we can bring your ideas to life.
-            </p>
-            <Link to="/contact" className="bg-blue-600 text-white px-8 py-4 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-200 inline-block">
-              Get In Touch
+      <section className="bg-slate-950 px-4 py-14 text-white sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-emerald-300">Stack</p>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Tools I use to ship.</h2>
+            </div>
+            <Link to="/about" className="text-sm font-bold text-blue-300 hover:text-blue-200">
+              More about my experience
             </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            {skills.map((skill) => (
+              <div key={skill} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-slate-950">
+                  <SkillIcon skill={skill} />
+                </div>
+                <p className="text-sm font-semibold text-slate-100">{skill}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-    </div>
+
+      <section className="px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:rounded-[2rem] sm:p-8 md:flex-row md:items-center md:p-10">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Have a product or website in mind?</h2>
+            <p className="mt-3 max-w-2xl text-slate-600">
+              Send the project details and I will help you map the right technical path.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-950 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-blue-600"
+          >
+            Start a Conversation
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 };
 

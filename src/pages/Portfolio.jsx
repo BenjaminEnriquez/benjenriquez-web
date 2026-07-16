@@ -4,6 +4,7 @@ import portfolioImage from '../assets/benj.png';
 import casaverdeImage from '../assets/casaverde.png';
 import starlandImage from '../assets/starland.png';
 import accountingImage from '../assets/accounting.png';
+import igcImage from '../assets/igc.png';
 
 const projects = [
   {
@@ -60,6 +61,15 @@ const projects = [
     image: starlandImage,
     liveLink: 'https://starlandfoundation.ph/',
     type: 'Organization website'
+  },
+  {
+    id: 7,
+    title: "IGC Educational Center Website",
+    description: "A professional WordPress website for IGC Educational Center, built to showcase its healthcare training programs including BLS, First Aid, CPR AED, and CNA in-service classes through a responsive and user-friendly design.",
+    technologies: ["WordPress", "MySQL", "Docker"],
+    image: igcImage,
+    gradient: "from-blue-500 to-indigo-600",
+    liveLink: "https://igceducationalcenter.net/"
   }
 ];
 
